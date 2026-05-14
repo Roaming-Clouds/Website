@@ -387,6 +387,49 @@
 </head>
 <body>
 
+<!-- AGE VERIFICATION OVERLAY -->
+<div id="age-gate" style="
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.95);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-body);
+">
+  <div style="max-width: 400px; padding: 2rem;">
+    <h2 style="font-family: var(--font-display); color: var(--gold); font-size: 2rem; margin-bottom: 1rem;">Age Verification</h2>
+    <p style="color: #ccc; font-size: 1rem; margin-bottom: 2rem;">You must be 21 or older to view this website.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+      <button onclick="document.getElementById('age-gate').style.display='none';" style="
+        padding: 0.8rem 2.5rem;
+        background: linear-gradient(135deg, var(--gold), var(--gold-mid));
+        color: #000;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: var(--font-body);
+      ">Yes, I'm 21+</button>
+      <button onclick="window.location.href='https://www.youtube.com/watch?v=Aq5WXmQQooo';" style="
+        padding: 0.8rem 2.5rem;
+        background: transparent;
+        color: #ccc;
+        border: 1px solid #555;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: var(--font-body);
+      ">No</button>
+    </div>
+  </div>
+</div>
+
 <!-- NAV -->
 <nav>
   <img src="logos/1536x1024.webp" alt="Roaming Clouds" class="logo-nav">
