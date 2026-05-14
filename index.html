@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roaming Clouds LLC | Hookah for Events & Parties | Miami</title>
+  <meta name="description" content="Roaming Clouds LLC brings premium hookah setups to your events and parties in Miami. House parties, birthdays, cookouts, and more.">
+  <link rel="icon" href="logos/768x512.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #FFD571;
+      --gold-dark: #D98012;
+      --gold-light: #FFFA9E;
+      --gold-mid: #F6AE32;
+      --black: #000000;
+      --black-light: #0a0a0a;
+      --black-card: #111111;
+      --white: #ffffff;
+      --gray: #999999;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Montserrat', 'Helvetica Neue', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,213,113,0.1);
+    }
+    nav .logo-nav { height: 40px; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav ul li a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: var(--gold); }
+
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--gold); margin: 5px 0; transition: 0.3s; }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: radial-gradient(ellipse at 50% 30%, rgba(217,128,18,0.12) 0%, transparent 60%),
+                  var(--black);
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(transparent, var(--black));
+    }
+    .hero-logo { width: min(400px, 80vw); margin-bottom: 1.5rem; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--gray);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .hero .sub {
+      font-size: 0.9rem;
+      color: var(--gold-mid);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      border: 2px solid var(--gold);
+      color: var(--black);
+      background: linear-gradient(135deg, var(--gold), var(--gold-mid));
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+    }
+    .btn-outline:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-mid));
+      color: var(--black);
+    }
+
+    /* ---- SECTIONS ---- */
+    section { padding: 5rem 2rem; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .section-title span { color: var(--gold); }
+    .section-subtitle {
+      text-align: center;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ---- WHAT WE DO ---- */
+    #services { background: var(--black-light); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: var(--black-card);
+      border: 1px solid rgba(255,213,113,0.1);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .service-card:hover {
+      border-color: var(--gold-dark);
+      transform: translateY(-4px);
+    }
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .service-card p { color: var(--gray); font-size: 0.95rem; }
+
+    /* ---- EVENTS ---- */
+    #events { background: var(--black); }
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .event-tag {
+      background: var(--black-card);
+      border: 1px solid rgba(255,213,113,0.15);
+      border-radius: 6px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .event-tag:hover {
+      border-color: var(--gold);
+      background: rgba(255,213,113,0.05);
+    }
+    .event-tag .icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .event-tag p {
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* ---- PACKAGES ---- */
+    #packages { background: var(--black-light); }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .package-card {
+      background: var(--black-card);
+      border: 1px solid rgba(255,213,113,0.1);
+      border-radius: 10px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .package-card:hover {
+      border-color: var(--gold-dark);
+      transform: translateY(-4px);
+    }
+    .package-card.featured {
+      border-color: var(--gold);
+    }
+    .package-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: 16px; right: -32px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-mid));
+      color: var(--black);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 2.5rem;
+      transform: rotate(45deg);
+    }
+    .package-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .package-card .pkg-subtitle {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    .package-card .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .package-card .price-note {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+    .package-card ul {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+    .package-card ul li {
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+      color: #ccc;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .package-card ul li::before {
+      content: '\2713';
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 0.6rem;
+    }
+
+    /* ---- HOW IT WORKS ---- */
+    #how { background: var(--black); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+    }
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px; height: 56px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .step h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .step p { color: var(--gray); font-size: 0.9rem; }
+
+
+
+    /* ---- CTA / CONTACT ---- */
+    #contact {
+      background: radial-gradient(ellipse at 50% 70%, rgba(217,128,18,0.1) 0%, transparent 60%),
+                  var(--black);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    #contact .section-title { margin-bottom: 1.5rem; }
+    #contact .cta-text {
+      color: var(--gray);
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      font-weight: 300;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      border-top: 1px solid rgba(255,213,113,0.1);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+    footer span { color: var(--gold); }
+
+    /* ---- MOBILE ---- */
+    @media (max-width: 768px) {
+      nav ul { 
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: rgba(0,0,0,0.95);
+        padding: 1rem 2rem;
+        gap: 1rem;
+      }
+      nav ul.open { display: flex; }
+      .nav-toggle { display: block; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .events-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <img src="logos/1536x1024.webp" alt="Roaming Clouds" class="logo-nav">
+  <button class="nav-toggle" onclick="document.querySelector('nav ul').classList.toggle('open')" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="logos/1536x1024.webp" alt="Roaming Clouds LLC" class="hero-logo">
+  <p class="tagline">Your party, our clouds.</p>
+  <p class="sub">Premium Hookah for Events &amp; Parties &bull; Miami, FL</p>
+  <a href="#contact" class="btn">Book Your Event</a>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Premium Hookah, <span>Delivered to You</span></h2>
+    <p class="section-subtitle">We bring fully equipped premium hookah setups directly to your event. Premium flavors, all supplies, and a dedicated hookah attendant -- you just enjoy.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">&#127784;</div>
+        <h3>Premium Hookah Setups</h3>
+        <p>Clean, professional hookah stations that become the centerpiece of your event. Your guests will be talking about it for weeks.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#128171;</div>
+        <h3>Full-Service Setup</h3>
+        <p>We handle everything -- hookah setup, charcoal management, flavor rotations, and breakdown. A dedicated attendant keeps things running smooth.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#127908;</div>
+        <h3>Premium Flavors</h3>
+        <p>Top-shelf shisha from brands like Al Fakher, Starbuzz, and Fumari. From classic Mint to Blueberry Muffin -- we bring the selection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS WE CATER -->
+<section id="events">
+  <div class="container">
+    <p class="section-label">Events We Cater</p>
+    <h2 class="section-title">We Pull Up to <span>Any Party</span></h2>
+    <p class="section-subtitle">Whether it's an intimate kickback or a full-blown celebration, we bring the vibes.</p>
+    <div class="events-grid">
+      <div class="event-tag">
+        <div class="icon">&#127881;</div>
+        <p>Birthday Parties</p>
+      </div>
+      <div class="event-tag">
+        <div class="icon">&#127968;</div>
+        <p>House Parties</p>
+      </div>
+      <div class="event-tag">
+        <div class="icon">&#127958;</div>
+        <p>Cookouts &amp; BBQs</p>
+      </div>
+      <div class="event-tag">
+        <div class="icon">&#127946;</div>
+        <p>Pool Parties</p>
+      </div>
+      <div class="event-tag">
+        <div class="icon">&#127911;</div>
+        <p>Kickbacks</p>
+      </div>
+      <div class="event-tag">
+        <div class="icon">&#128674;</div>
+        <p>Yacht Parties</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="container">
+    <p class="section-label">Packages</p>
+    <h2 class="section-title">Choose <span>Your Vibe</span></h2>
+    <p class="section-subtitle">All packages include premium shisha, coconut charcoal, all supplies, and full setup/breakdown.</p>
+    <div class="packages-grid">
+
+      <!-- STARTER -->
+      <div class="package-card">
+        <h3>Starter</h3>
+        <p class="pkg-subtitle">Chill vibes, small crew</p>
+        <div class="price">$299</div>
+        <ul>
+          <li>2 Premium Hookahs</li>
+          <li>3 Flavor Options</li>
+          <li>Professional Setup</li>
+          <li>3-Hour Service</li>
+          <li>Dedicated Attendant</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="width:100%;text-align:center;">Get Started</a>
+      </div>
+
+      <!-- THE MOVE -->
+      <div class="package-card featured">
+        <h3>The Move</h3>
+        <p class="pkg-subtitle">The party package</p>
+        <div class="price">$449</div>
+        <ul>
+          <li>4 Premium Hookahs</li>
+          <li>5 Flavor Options</li>
+          <li>Full Ambiance Setup</li>
+          <li>4-Hour Service</li>
+          <li>Dedicated Attendant</li>
+        </ul>
+        <a href="#contact" class="btn" style="width:100%;text-align:center;">Book This</a>
+      </div>
+
+      <!-- GO ALL OUT -->
+      <div class="package-card">
+        <h3>Go All Out</h3>
+        <p class="pkg-subtitle">VIP treatment</p>
+        <div class="price">$599<span style="font-size:1rem;font-weight:400;">+</span></div>
+        <ul>
+          <li>6+ Premium Hookahs</li>
+          <li>Full Flavor Menu</li>
+          <li>Premium Experience</li>
+          <li>5-Hour Service</li>
+          <li>Dedicated Attendant</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="width:100%;text-align:center;">Let's Talk</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">Easy as <span>1 - 2 - 3</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Reach Out</h3>
+        <p>DM us on Instagram or message us on WhatsApp with your event details.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Pick Your Package</h3>
+        <p>Choose a package, pick your flavors, and lock in your date.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>We Pull Up</h3>
+        <p>We arrive, set up everything, and handle it all so you can enjoy your party.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CONTACT / CTA -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Ready?</p>
+    <h2 class="section-title">Book <span>Roaming Clouds</span> for Your Next Event</h2>
+    <p class="cta-text">Miami -- your parties are about to change. Hit us up and let's make it happen.</p>
+    <div class="contact-links">
+      <a href="https://www.instagram.com/roaming_cloudsco" target="_blank" class="btn">Instagram</a>
+      <a href="https://wa.me/" target="_blank" class="btn btn-outline">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <span>Roaming Clouds LLC</span> &bull; Miami, FL &bull; 21+ Only</p>
+</footer>
+
+</body>
+</html>
